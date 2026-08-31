@@ -1,0 +1,22 @@
+{% macro fila_libro(libro) %}
+<tr>
+    <td>{{ libro.id }}</td>
+    <td>{{ libro.nombre }}</td>
+    <td>{{ libro.anio }}</td>
+    <td class="text-end">
+        <button class="btn btn-sm btn-outline-secondary"
+                hx-get="/libros/{{ libro.id }}/autores"
+                hx-target="closest tr"
+                hx-swap="outerHTML">Autores</button>
+        <button class="btn btn-sm btn-outline-secondary"
+                hx-get="/libros/{{ libro.id }}/editar"
+                hx-target="closest tr"
+                hx-swap="outerHTML">Editar</button>
+        <button class="btn btn-sm btn-outline-danger"
+                hx-delete="/libros/{{ libro.id }}"
+                hx-target="#tabla-libros"
+                hx-swap="outerHTML"
+                hx-confirm="¿Borrar este libro?">Borrar</button>
+    </td>
+</tr>
+{% endmacro %}

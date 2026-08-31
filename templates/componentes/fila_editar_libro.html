@@ -1,0 +1,18 @@
+{% macro fila_editar_libro(libro) %}
+<tr>
+    <td>{{ libro.id }}</td>
+    <td><input type="text" class="form-control form-control-sm" name="nombre" value="{{ libro.nombre }}"></td>
+    <td><input type="text" class="form-control form-control-sm" name="anio" value="{{ libro.anio }}"></td>
+    <td class="text-end">
+        <button class="btn btn-sm btn-primary"
+                hx-put="/libros/{{ libro.id }}"
+                hx-include="closest tr"
+                hx-target="closest tr"
+                hx-swap="outerHTML">Guardar</button>
+        <button class="btn btn-sm btn-outline-secondary"
+                hx-get="/libros/{{ libro.id }}/cancelar"
+                hx-target="closest tr"
+                hx-swap="outerHTML">Cancelar</button>
+    </td>
+</tr>
+{% endmacro %}

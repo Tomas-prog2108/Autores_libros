@@ -1,0 +1,26 @@
+.nav {
+    background-color: #2b2b2b; /* gris oscuro, casi negro */
+    padding: 0.5rem 1rem;
+}
+
+.nav ul {
+    display: flex;           /* pone los <li> en fila */
+    gap: 1.5rem;              /* espacio entre elementos, sin usar margin */
+    list-style: none;         /* quita los puntos de la lista */
+    margin: 0;
+    padding: 0;
+}
+
+.nav a {
+    color: #e0e0e0;           /* gris claro para el texto */
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav a:hover {
+    background-color: #4a4a4a; /* gris medio al pasar el mouse */
+    color: #ffffff;
+}

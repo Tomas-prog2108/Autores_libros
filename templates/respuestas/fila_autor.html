@@ -1,0 +1,3 @@
+{% from "componentes/fila_autor.html" import fila_autor %}
+{{ fila_autor(autor) }}
+<tr id="libros-{{ autor.id }}" hx-swap-oob="delete"></tr>

@@ -1,0 +1,43 @@
+{% macro fila_libro_autor(autores, libro) %}
+
+<tr>
+    <td>{{ libro.id }}</td>
+    <td>{{ libro.nombre }}</td>
+    <td>{{ libro.anio }}</td>
+    <td class="text-end">
+        <button class="btn btn-sm btn-outline-secondary"
+                hx-get="/libros/{{ libro.id }}/cancelar"
+                hx-target="closest tr"
+                hx-swap="outerHTML">Quitar Autores</button>
+    </td>
+</tr>
+
+<tr id="autores-{{ libro.id }}">
+    <td colspan="4">
+
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>País</th>
+                    <th>Año de nacimento</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for autor in autores %}
+                <tr>
+                    <td>{{ autor.id }}</td>
+                    <td>{{ autor.nombre }}</td>
+                    <td>{{ autor.pais }}</td>
+                    <td>{{ autor.nacimiento }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </td>
+</tr>
+
+
+{% endmacro %}
